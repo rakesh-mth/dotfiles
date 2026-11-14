@@ -28,5 +28,35 @@ fi
 
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 
+# fzf directory list: fd skips .git and git-ignored folders; the preview shows the folder contents.
+if command -v fd &> /dev/null; then
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+fi
+export FZF_ALT_C_OPTS="--preview 'ls -A --color=always {} | head -50'"
+
+# fzf key bindings: Ctrl-T pastes a file path, Ctrl-R searches history, Alt-C cds into a directory.
+if command -v fzf &> /dev/null; then
+    eval "$(fzf --bash)"
+fi
+
+# fcd [root] [depth]: pick a directory under root (default: here) with fzf and cd into it.
+fcd() {
+    local root="${1:-.}"
+    local depth="${2:-}"
+    local dir
+    dir=$(fd --type d --hidden --exclude .git ${depth:+--max-depth "$depth"} . "$root" |
+        fzf --preview 'ls -A --color=always {} | head -50')
+    if [ -n "$dir" ]; then
+        cd "$dir" || return
+    fi
+}
+
 command -v zoxide &> /dev/null && eval "$(zoxide init bash)"
+
+# Alt+Z runs zi (pick a recent folder with fzf). Ctrl-X Ctrl-Z is a helper key the macro uses;
+# the macro sets aside the typed line, cds, redraws the prompt, then puts the line back.
+if [[ $- == *i* ]] && command -v zoxide &> /dev/null; then
+    bind -m emacs-standard -x '"\C-x\C-z": zi'
+    bind -m emacs-standard '"\ez": "\C-e \C-a\C-k\C-x\C-z\C-m\C-y\C-h"'
+fi
 

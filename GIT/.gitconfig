@@ -6,6 +6,7 @@
     pager = delta
 	fsmonitor = false
 	untrackedCache = false
+	longpaths = true
 [interactive]
     diffFilter = delta --color-only
 [delta]
@@ -82,3 +83,8 @@
 # git bash is slow by 2.5 sec when submodulesummary is enabled
 #[status]
 #	submodulesummary = 1
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
