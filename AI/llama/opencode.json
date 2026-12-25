@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opencode.ai",
+  "providers": {
+    "llamacpp": {
+      "name": "Arc A770 Fast (Port 8080) (Local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://localhost:8080/v1",
+        "apiKey": "no-key"
+      },
+      "models": {
+        "Qwen4-35B-A3B-Q4": {
+          "name": "Qwen4-35B-A3B (UD-Q4_K_XL - 4-bit)",
+          "capabilities": {
+            "tools": true
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "Qwen4-35B-A3B-Q2": {
+          "name": "Qwen4-35B-A3B (UD-Q2_K_XL - 2-bit Fast)",
+          "capabilities": {
+            "tools": true
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "Qwen4-35B-A3B-IQ2-XXS": {
+          "name": "Qwen4-35B-A3B (UD-IQ2_XXS - 2-bit Fast - ultra compact)",
+          "capabilities": {
+            "tools": true
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "llamacpp-cpu-smart": {
+      "name": "Ryzen 128GB Smart (Port 8081)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://localhost:8081/v1",
+        "apiKey": "no-key"
+      },
+      "models": {
+        "Qwen4-Q4": {
+          "name": "Qwen4-35B-A3B (UD-Q4_K_XL - 4-bit 64K)",
+          "capabilities": { "tools": true },
+          "limit": { "context": 65536, "output": 8192 }
+        }
+      }
+    }
+  },
+  "model": "llamacpp/Qwen4-35B-A3B-Q4"
+}

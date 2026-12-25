@@ -1,0 +1,110 @@
+winget install jq yq fd sd uv bun nodejs Python.Python.3.15 ast-grep.ast-grep BurntSushi.ripgrep.MSVC GitHub.cli 
+
+
+# install repomix
+npm install -g repomix
+
+# install hf
+pip install -U "huggingface_hub[cli]"
+
+
+# Install opencode
+npm config set allow-scripts=@opencode/cli --location=user
+npm install -g @opencode/cli
+
+############# LLAMA
+.\llama-server.exe --list-devices
+
+
+# model path for llama.cpp
+setx LLAMA_CACHE F:\AI\llama\models
+
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL -ngl 24 -c 32768 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --host 127.0.0.1 --port 8080
+
+
+###### Commands
+
+#alway set these two
+set ONEAPI_DEVICE_SELECTOR=level_zero:0
+set ZES_ENABLE_SYSMAN=1
+
+# You are only using 6.2 GB out of 16 GB of VRAM because -ot ".ffn_.*_exps.=CPU" moved all Mixture-of-Experts (MoE) layers to your CPU, leaving nearly 10 GB of fast Arc A770 VRAM empty.
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL -ngl 99 -ot ".ffn_.*_exps.=CPU" -c 32768 -np 1 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8080
+
+####################################LLAMA GPU 4 BIT####################################
+
+# use this for gpu memory load up to 15.1 GB on Intel Arc 770
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL -ngl 99 -ncmoe 24 -c 32768 -np 1 -t 16 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8080
+
+# 8 code cpu performs better
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL -ngl 99 -ncmoe 24 -c 32768 -np 1 -t 8 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8080
+
+###### with mtp
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL -ngl 99 -ncmoe 24 -c 32768 -np 1 -t 8 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8080 --spec-type draft-mtp --spec-draft-n-max 3
+
+####################################LLAMA GPU 2 BIT####################################
+
+###### 2 bit for higher token /per sec, 32K context. 20.9 token/second
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q2_K_XL -ngl 99 -ncmoe 3 -t 8  -c 32768 -np 1 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8080 --spec-type draft-mtp --spec-draft-n-max 3
+
+
+####################################LLAMA GPU 2 BIT ULTRA###############################
+
+###### smaller model fits in 16 gb ARC 770, 32 K context (does not work correctly)
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS -ngl 99 -t 8 -c 32768 -np 1 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8080 --spec-type draft-mtp --spec-draft-n-max 3 --min-p 0.01 --presence-penalty 1.5
+
+
+###### smaller model fits in 16 gb ARC 770 -> 64K context window. 
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS -ngl 99 -t 8 -c 65536 -np 1 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8080 --spec-type draft-mtp --spec-draft-n-max 2 --min-p 0.01 --presence-penalty 1.5
+
+
+#######################################LLAMA CPU#######################################
+
+
+###### on cpu - 15.8 token/second on AMD 7950X CPU. -t 12 performs the best for the cpu.
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL -ngl 0 -t 12 -c 65536 -np 1 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8081 --spec-type draft-mtp --spec-draft-n-max 3
+
+
+
+###### test
+
+curl http://localhost:8080/v1/models
+
+# opencode config: add this in %USERPROFILE%\.config\opencode\opencode.json file
+
+############# 
+{
+  "$schema": "https://opencode.ai",
+  "providers": {
+    "llamacpp": {
+      "name": "llama.cpp (Local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://localhost:8080/v1",
+        "apiKey": "no-key"
+      },
+      "models": {
+        "Qwen4-35B-A3B": {
+          "name": "Qwen4-35B-A3B (UD-Q4_K_XL)",
+          "capabilities": {
+            "tools": true
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+  "model": "llamacpp/Qwen4-35B-A3B"
+}
+############# 
+
+
+############# OLLAMA
+ollama launch claude -- --permission-mode bypassPermissions --dangerously-skip-permissions --resume eeab0a1f-74e5-43b9-8698-20f1c25c8d9c
+
+
+
+

@@ -1,0 +1,6 @@
+# 1st prompt
+magnitude serve
+
+
+# 2nd prompt
+magnitude models recommend

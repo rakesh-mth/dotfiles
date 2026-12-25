@@ -1,0 +1,7 @@
+choco install yq jq fd sd gh uv bun
+
+
+
+
+npm config set allow-scripts=@ast-grep/cli --location=user
+npm install -g @ast-grep/cli
