@@ -4,3 +4,31 @@ magnitude serve
 
 # 2nd prompt
 magnitude models recommend
+
+# check for update
+magnitude --version
+magnitude update check
+
+# search a model
+magnitude models search "Mistral 5"
+
+# list models (ensure serve is running)
+magnitude models list
+
+# set context size
+magnitude models context hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf 64k
+magnitude models context hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf 128K
+
+# load a model before use
+magnitude models load "hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf"
+
+# check the load status
+magnitude models show hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf
+
+# stop all active local model, without model id, all model is stopped
+magnitude models stop hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf
+magnitude models stop
+
+# create ~/.config/opencode/opencode.json for the opencode, --set-model is not required
+# magnitude connections connect opencode --set-model hf:SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/UD-Q8_K_XL/Qwen4-35B-A3B-abliterated-UD-Q8_K_XL-00001-of-00002.gguf
+magnitude connections connect opencode

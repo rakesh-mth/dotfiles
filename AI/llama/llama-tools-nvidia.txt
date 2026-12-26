@@ -24,6 +24,8 @@ setx LLAMA_CACHE F:\AI\llama\models
 ###### with mtp (56 tokens/sec): auto cache fit with --moe-cache-fit
 llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL -ngl 99 -cmoe --moe-cache-fit -c 32768 -np 1 -t 8 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8080 --spec-type draft-mtp --spec-draft-n-max 3
 
+###### with mtp (38 tokens/sec): auto cache fit with --moe-cache-fit, 256 KB context
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL -ngl 99 -cmoe --moe-cache-fit -c 262144 -np 1 -t 8 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --jinja --host 0.0.0.0 --port 8080 --spec-type draft-mtp --spec-draft-n-max 3
 
 ###### Commands
 
