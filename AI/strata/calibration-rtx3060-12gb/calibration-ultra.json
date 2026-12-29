@@ -1,0 +1,193 @@
+{
+  "applicable": true,
+  "body_sha256": "556a34e15a139a356bdb5675f6fa87bb14a5586d79aa2040e2db3bdf2de20a13",
+  "created_at": 1798485003.078866,
+  "identity": {
+    "backend": null,
+    "engine_sha256": "ab3d3676be42e7c1935b88bab7551e15c0a06ba80dbb861e4c3f69771dbdd2db",
+    "gpu": null,
+    "hardware_key": "NVIDIA GeForce RTX 3060|12GB|AMD Ryzen 9 7950X 16-Core Processor|127GB|qwen4-35b-a3b-ultra|262144|images",
+    "model_integrity": "metadata_only_unverified",
+    "model_name": "qwen4-35b-a3b-ultra",
+    "profile_id": "launch-ultra-256k",
+    "profile_revision": "255bdb04b3945e15",
+    "required_file_metadata": [
+      {
+        "modified_ns": 1797397939526508700,
+        "name": "tokenizer/vocab.json",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\pack\\tokenizer\\vocab.json",
+        "size": 5737005
+      },
+      {
+        "modified_ns": 1797397939605765700,
+        "name": "tokenizer/merges.txt",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\pack\\tokenizer\\merges.txt",
+        "size": 3600844
+      },
+      {
+        "modified_ns": 1797397939621654100,
+        "name": "tokenizer/token_type.json",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\pack\\tokenizer\\token_type.json",
+        "size": 744960
+      },
+      {
+        "modified_ns": 1797397934653674700,
+        "name": "native",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\Ultra.gguf",
+        "size": 5238800384
+      },
+      {
+        "modified_ns": 1797397832275137600,
+        "name": "ple-gguf",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q8_0.gguf",
+        "size": 21760423792
+      },
+      {
+        "modified_ns": 1797397940224967600,
+        "name": "expert-profile",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\profile.bin",
+        "size": 81944
+      },
+      {
+        "modified_ns": 1797397368082365800,
+        "name": "vision/exe",
+        "path": "C:\\Users\\RakeshKumar\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.81-windows-x86_64-cuda-cuda13\\strata-vision.exe",
+        "size": 1271808
+      },
+      {
+        "modified_ns": 1797397940809790200,
+        "name": "vision/mmproj",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\vision\\mmproj-Qwen4-35B-A3B-Vision.gguf",
+        "size": 902821984
+      },
+      {
+        "modified_ns": 1797397934653674700,
+        "name": "vision/model",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\Ultra.gguf",
+        "size": 5238800384
+      }
+    ],
+    "source_sha256": "7e51aca23158377324f3ebc959a8f5ff266b68561f9d394a07f86f5accc6faad",
+    "suite_sha256": "0ad6941c43846a594f4868afceb71459f04308923a11b01e3a690729d910ca89"
+  },
+  "kind": "strata.engine.calibration",
+  "measurements": {
+    "adapt": {
+      "1/160/0.97": [
+        42.30085760642819,
+        42.46902088545
+      ],
+      "1/80/0.97": [
+        41.528002958159114,
+        41.482379459592565
+      ],
+      "default": [
+        40.847448396056855,
+        41.043132771723336
+      ]
+    },
+    "confirm": {
+      "0.2/0.5": [
+        25.225651334200467,
+        27.709226306446727,
+        31.92179161055414
+      ],
+      "0.35/0.3": [
+        26.904887020493955,
+        29.754294614007765,
+        32.23775343155774
+      ]
+    },
+    "default": {
+      "pcie_frac": 0.2,
+      "pool_workers": 15,
+      "spec_min_p": 0.5
+    },
+    "min_p_sweep": {
+      "0.3": [
+        34.06520292747838,
+        34.38456992424649,
+        34.6470333477696
+      ],
+      "0.5": [
+        34.19808170135456,
+        34.61985773402212,
+        28.443180303097645
+      ],
+      "0.7": [
+        34.57964123622217,
+        34.179817885657826,
+        26.56538613203827
+      ]
+    },
+    "pcie_sweep": {
+      "0.0": [
+        34.45305770887166,
+        34.505067931852494,
+        33.46842724539155
+      ],
+      "0.2": [
+        34.51064977082772,
+        34.73729917498915,
+        34.096963239211505
+      ],
+      "0.35": [
+        34.797738147020446,
+        34.662983724645926,
+        33.8965097187649
+      ],
+      "0.55": [
+        29.902350137831142,
+        30.297292179511455,
+        28.97238569488456
+      ],
+      "0.75": [
+        25.215712540877036,
+        25.436190930408173,
+        22.233029945112207
+      ],
+      "0.9": [
+        23.490979830791535,
+        23.475900520871544,
+        22.13192703380306
+      ],
+      "1.0": [
+        21.950132043763077,
+        21.942606370212914,
+        21.799478856208594
+      ]
+    },
+    "seconds": 1112,
+    "tok_s": 42.4,
+    "workers": {
+      "10": [
+        33.07920920015506,
+        34.55070586012363
+      ],
+      "15": [
+        33.591392205747276,
+        33.634643682993485
+      ],
+      "4": [
+        39.80223265648807,
+        40.209845129268366
+      ],
+      "8": [
+        38.32220592197838,
+        37.5807398708162
+      ]
+    }
+  },
+  "report_id": "f48fef4be274469a85c1f7f17f4f8bb2",
+  "schema_version": 1,
+  "settings": {
+    "--adapt-decay": "0.97",
+    "--adapt-every": "1",
+    "--adapt-swaps": "160",
+    "--pcie-frac": "0.35",
+    "--pool-workers": "4",
+    "--spec-min-p": "0.30"
+  },
+  "source_config": "C:\\Users\\RakeshKumar\\AppData\\Local\\Strata\\launch\\ultra-256k.json",
+  "suite": "legacy-decode-v1"
+}

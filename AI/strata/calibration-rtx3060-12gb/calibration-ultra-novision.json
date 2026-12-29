@@ -1,0 +1,170 @@
+{
+  "applicable": true,
+  "body_sha256": "8b1e07f7d2a0ab8966b125b06f52a981e91698250e52033302a3c6eb371419fc",
+  "created_at": 1798493354.0573308,
+  "identity": {
+    "backend": null,
+    "engine_sha256": "ab3d3676be42e7c1935b88bab7551e15c0a06ba80dbb861e4c3f69771dbdd2db",
+    "gpu": null,
+    "hardware_key": "NVIDIA GeForce RTX 3060|12GB|AMD Ryzen 9 7950X 16-Core Processor|127GB|qwen4-35b-a3b-ultra|262144|text",
+    "model_integrity": "metadata_only_unverified",
+    "model_name": "qwen4-35b-a3b-ultra",
+    "profile_id": "ultra-256k-novision",
+    "profile_revision": "4bab412523e90f88",
+    "required_file_metadata": [
+      {
+        "modified_ns": 1797397939526508700,
+        "name": "tokenizer/vocab.json",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\pack\\tokenizer\\vocab.json",
+        "size": 5737005
+      },
+      {
+        "modified_ns": 1797397939605765700,
+        "name": "tokenizer/merges.txt",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\pack\\tokenizer\\merges.txt",
+        "size": 3600844
+      },
+      {
+        "modified_ns": 1797397939621654100,
+        "name": "tokenizer/token_type.json",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\pack\\tokenizer\\token_type.json",
+        "size": 744960
+      },
+      {
+        "modified_ns": 1797397934653674700,
+        "name": "native",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\Ultra.gguf",
+        "size": 5238800384
+      },
+      {
+        "modified_ns": 1797397832275137600,
+        "name": "ple-gguf",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q8_0.gguf",
+        "size": 21760423792
+      },
+      {
+        "modified_ns": 1797397940224967600,
+        "name": "expert-profile",
+        "path": "F:\\AI\\Strata\\Models\\models\\qwen4-35b-a3b\\main\\ultra\\profile.bin",
+        "size": 81944
+      }
+    ],
+    "source_sha256": "0c987162cd8642058659d1bcc80e1cedcc70005194dac4fada26eb9c9831a1be",
+    "suite_sha256": "0ad6941c43846a594f4868afceb71459f04308923a11b01e3a690729d910ca89"
+  },
+  "kind": "strata.engine.calibration",
+  "measurements": {
+    "adapt": {
+      "1/160/0.97": [
+        46.19717121431058,
+        46.06889297922692
+      ],
+      "1/80/0.97": [
+        46.42141744300658,
+        46.19376067835221
+      ],
+      "default": [
+        45.48900682335102,
+        45.866756026556644
+      ]
+    },
+    "confirm": {
+      "0.2/0.3": [
+        40.065105796919994,
+        40.35563402484394,
+        39.79109674210395
+      ],
+      "0.2/0.5": [
+        40.04254520427955,
+        40.24397912343583,
+        40.32258064516129
+      ]
+    },
+    "default": {
+      "pcie_frac": 0.2,
+      "pool_workers": 15,
+      "spec_min_p": 0.5
+    },
+    "min_p_sweep": {
+      "0.3": [
+        40.368361296833605,
+        40.43595008687411,
+        40.14804591932752
+      ],
+      "0.5": [
+        40.2250086420917,
+        40.14300947124129,
+        40.275636386520254
+      ],
+      "0.7": [
+        40.506329113924046,
+        40.34672970843184,
+        40.293386218402745
+      ]
+    },
+    "pcie_sweep": {
+      "0.0": [
+        38.716312271256164,
+        39.896518405386026,
+        40.44617183303315
+      ],
+      "0.2": [
+        38.90341012704395,
+        40.18964488680963,
+        40.50248394139796
+      ],
+      "0.35": [
+        38.80787072128066,
+        39.77996705721478,
+        39.592935135636736
+      ],
+      "0.55": [
+        33.206215788517916,
+        35.20255218503342,
+        35.29573969391976
+      ],
+      "0.75": [
+        30.215046148761893,
+        31.308856982119707,
+        31.022782355792533
+      ],
+      "0.9": [
+        29.049315752445363,
+        28.85937817058598,
+        29.346355778710137
+      ],
+      "1.0": [
+        25.809573738758722,
+        25.528520143597923,
+        26.64279915908665
+      ]
+    },
+    "seconds": 903,
+    "tok_s": 45.7,
+    "workers": {
+      "10": [
+        41.16549816684891,
+        41.78363909381733
+      ],
+      "15": [
+        39.74784957923174,
+        40.10904647009056
+      ],
+      "4": [
+        43.659185483320826,
+        43.85063377869133
+      ],
+      "8": [
+        41.94795831421642,
+        42.077580539119005
+      ]
+    }
+  },
+  "report_id": "48dd96a3b3ac4c94b1a489b7a406448b",
+  "schema_version": 1,
+  "settings": {
+    "--pool-workers": "4"
+  },
+  "source_config": "C:\\Users\\RakeshKumar\\AppData\\Local\\Strata\\launch\\ultra-256k-novision.json",
+  "suite": "legacy-decode-v1"
+}

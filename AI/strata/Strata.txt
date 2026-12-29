@@ -19,12 +19,36 @@ strata engine calibrate --profile launch-compact-256k --apply-result calibration
 
 ####################################################################################################################
 
+# another model (Compact novision)
+
+# this does not have launch in the prefix. profile name is compact-256k-novision instead of launch-compact-256k-novision
+strata profile create compact-256k-novision --from-config "C:\Users\RakeshKumar\AppData\Local\Strata\launch\compact-256k-novision.json"
+
+strata engine calibrate --profile compact-256k-novision --plan --output json
+strata engine calibrate --profile compact-256k-novision --measure --exclusive --out calibration.json
+strata engine calibrate --profile compact-256k-novision --review-result calibration.json --output json
+strata engine calibrate --profile compact-256k-novision --apply-result calibration.json --exclusive
+
+####################################################################################################################
+
 # another model (Ultra)
 
 strata engine calibrate --profile launch-ultra-256k --plan --output json
 strata engine calibrate --profile launch-ultra-256k --measure --exclusive --out calibration.json
 strata engine calibrate --profile launch-ultra-256k --review-result calibration.json --output json
 strata engine calibrate --profile launch-ultra-256k --apply-result calibration.json --exclusive
+
+####################################################################################################################
+
+# another model (Ultra novision)
+
+# this does not have launch in the prefix. profile name is ultra-256k-novision instead of launch-ultra-256k-novision
+strata profile create ultra-256k-novision --from-config "C:\Users\RakeshKumar\AppData\Local\Strata\launch\ultra-256k-novision.json"
+
+strata engine calibrate --profile ultra-256k-novision --plan --output json
+strata engine calibrate --profile ultra-256k-novision --measure --exclusive --out calibration.json
+strata engine calibrate --profile ultra-256k-novision --review-result calibration.json --output json
+strata engine calibrate --profile ultra-256k-novision --apply-result calibration.json --exclusive
 
 ####################################################################################################################
 
@@ -36,9 +60,12 @@ strata profile create ultra-256k-novision --from-config "C:\Users\RakeshKumar\Ap
 
 # run in the background
 strata runtime start --profile ultra-256k-novision
+strata runtime start --profile compact-256k-novision (created another profile)
+
 
 #stop the background 
 strata runtime stop --profile ultra-256k-novision
+strata runtime stop --profile compact-256k-novision (created another profile)
 
 # serve new model
 strata serve --profile ultra-256k-novision
